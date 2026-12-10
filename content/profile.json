@@ -1,0 +1,33 @@
+{
+  "name": "Phil-Joong Kim",
+  "role": "XR Researcher",
+  "subtitle": "XR Research & Projects",
+  "degree": "Combined M.S.–Ph.D. student",
+  "university": "Sejong University",
+  "headline_first": "Between worlds.",
+  "headline_second": "Through",
+  "headline_emphasis": "interaction.",
+  "introduction": "I'm Phil-Joong Kim, a Combined M.S.–Ph.D. student exploring how we create and interact across physical and virtual spaces.",
+  "about": "I'm Phil-Joong Kim, a Combined M.S.–Ph.D. student at Sejong University. My research explores extended reality (XR), human–computer interaction, spatial interfaces, and creative tools that connect physical and virtual spaces.",
+  "keywords": [
+    "XR systems",
+    "Spatial interaction",
+    "Creative tools"
+  ],
+  "interests": [
+    {
+      "title": "Extended Reality",
+      "description": "AR, VR and MR experiences that bring digital content into the spaces around us."
+    },
+    {
+      "title": "Human–Computer Interaction",
+      "description": "Human-centered interfaces and intuitive interactions in immersive environments."
+    },
+    {
+      "title": "Spatial Computing",
+      "description": "Interactive XR systems, spatial interfaces and tools for creating digital experiences."
+    }
+  ],
+  "email": "",
+  "photo": ""
+}

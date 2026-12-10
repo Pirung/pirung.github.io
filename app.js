@@ -49,6 +49,7 @@
   window.addEventListener('scroll', scheduleScroll, {passive:true});
   window.addEventListener('resize', scheduleScroll, {passive:true});
   window.addEventListener('load', scheduleScroll);
+  window.addEventListener('portfolio:content-updated', scheduleScroll);
   document.querySelectorAll('[data-filter], [data-view], details').forEach(element => {
     element.addEventListener(element.tagName === 'DETAILS' ? 'toggle' : 'click', scheduleScroll);
   });

@@ -1,0 +1,107 @@
+# Pages CMS: public content only. Do not store private notes, credentials or unpublished research here.
+media:
+  - name: images
+    label: "공개 이미지"
+    input: media/images
+    output: /media/images
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: random
+    maxsize: 5MB
+  - name: papers
+    label: "공개 PDF"
+    input: media/papers
+    output: /media/papers
+    extensions: [pdf]
+    rename: random
+    maxsize: 20MB
+content:
+  - name: profile
+    label: "1. 프로필 및 연구 분야"
+    type: file
+    path: content/profile.json
+    format: json
+    operations: false
+    fields:
+      - { name: name, label: "영문 이름", type: string, required: true }
+      - { name: role, label: "역할", type: string, required: true }
+      - { name: subtitle, label: "사이트 부제", type: string, required: true }
+      - { name: degree, label: "학위 과정", type: string, required: true }
+      - { name: university, label: "소속 대학", type: string, required: true }
+      - { name: headline_first, label: "메인 제목 첫째 줄", type: string, required: true }
+      - { name: headline_second, label: "메인 제목 둘째 줄 앞부분", type: string, required: true }
+      - { name: headline_emphasis, label: "메인 제목 강조 문구", type: string, required: true }
+      - { name: introduction, label: "메인 소개", type: text, required: true }
+      - { name: about, label: "상세 자기소개", type: text, required: true }
+      - name: keywords
+        label: "연구 키워드"
+        type: string
+        list: true
+      - name: interests
+        label: "연구 분야 카드"
+        type: object
+        list:
+          min: 1
+          max: 6
+          collapsible:
+            collapsed: false
+            summary: "{title}"
+        fields:
+          - { name: title, label: "분야 이름", type: string, required: true }
+          - { name: description, label: "분야 설명", type: text, required: true }
+      - name: email
+        label: "공개 이메일 (선택)"
+        type: string
+        description: "비워두면 연락처가 표시되지 않습니다. 여기에 입력한 주소는 공개됩니다."
+      - name: photo
+        label: "공개 프로필 사진 (선택)"
+        type: image
+        options:
+          media: images
+  - name: publications
+    label: "2. 공개 논문 / 연구 프로젝트"
+    type: file
+    path: content/publications.json
+    format: json
+    list: true
+    operations: false
+    fields:
+      - name: title
+        label: "논문 또는 프로젝트 제목"
+        type: string
+        required: true
+        description: "공개가 허용된 연구만 추가하세요. 저장하면 공개 저장소에 반영됩니다."
+      - { name: authors, label: "저자 (공식 순서)", type: string }
+      - { name: venue, label: "학회 / 저널 / 전시명", type: string }
+      - { name: year, label: "연도", type: number }
+      - name: kind
+        label: "유형"
+        type: select
+        options:
+          values:
+            - { value: "Journal article", label: "저널 논문" }
+            - { value: "Conference paper", label: "학회 논문" }
+            - { value: "Poster / Demo", label: "포스터 / 데모" }
+            - { value: "Public research project", label: "공개 연구 프로젝트" }
+      - { name: summary, label: "연구 소개", type: text }
+      - { name: contribution, label: "본인 기여 (선택)", type: text }
+      - name: image
+        label: "대표 이미지"
+        type: image
+        options:
+          media: images
+      - { name: image_alt, label: "이미지 설명 (접근성)", type: string }
+      - name: paper_url
+        label: "Paper 링크"
+        type: string
+        description: "DOI 또는 공식 공개 논문 주소 (https://)."
+      - name: paper_file
+        label: "공개 가능한 PDF 업로드 (선택)"
+        type: file
+        description: "공개 권한이 있는 PDF만 업로드하세요. Paper 링크가 없을 때 이 파일로 연결됩니다."
+        options:
+          media: papers
+          extensions: [pdf]
+      - name: video_url
+        label: "Video 링크"
+        type: string
+        description: "공개 가능한 YouTube 등 HTTPS 영상 주소."
